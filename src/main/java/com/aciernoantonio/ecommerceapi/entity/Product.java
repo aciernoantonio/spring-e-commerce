@@ -37,4 +37,6 @@ public class Product {
     @JoinColumn(name = "category_id", nullable = false)
     @NotNull
     private Category category;
+    @Version
+    private Long version;
 }
