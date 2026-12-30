@@ -20,6 +20,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Service
@@ -27,13 +28,11 @@ public class OrderService {
     private final OrderRepository orderRepository;
     private final UserRepository userRepository;
     private final ProductRepository productRepository;
-    private final OrderMapper orderMapper;
 
-    public OrderService(OrderRepository orderRepository,  UserRepository userRepository, ProductRepository productRepository, OrderMapper orderMapper) {
+    public OrderService(OrderRepository orderRepository,  UserRepository userRepository, ProductRepository productRepository) {
         this.orderRepository = orderRepository;
         this.userRepository = userRepository;
         this.productRepository = productRepository;
-        this.orderMapper = orderMapper;
     }
 
     @Transactional
@@ -70,7 +69,20 @@ public class OrderService {
 
         Order savedOrder = orderRepository.save(order);
 
-        return orderMapper.toDTO(savedOrder);
+        return OrderMapper.toDTO(savedOrder);
     }
 
+    public List<OrderResponse> getAllOrders() {
+        return orderRepository.findAll().stream()
+                .map(OrderMapper::toDTO)
+                .toList();
+    }
+
+    public List<OrderResponse> getAllOrdersByUser(String username) {
+        User user = userRepository.findByEmail(username).orElseThrow(() -> new UsernameNotFoundException(username));
+        return orderRepository.findAllByUserId(user.getId())
+                .stream()
+                .map(OrderMapper::toDTO)
+                .toList();
+    }
 }

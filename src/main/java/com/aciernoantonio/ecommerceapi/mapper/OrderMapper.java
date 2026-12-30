@@ -16,7 +16,7 @@ public class OrderMapper {
         this.orderItemMapper = orderItemMapper;
     }
 
-    public OrderResponse toDTO (Order order) {
+    public static OrderResponse toDTO (Order order) {
         if(order == null) return null;
         OrderResponse orderResponse = new OrderResponse();
         orderResponse.setId(order.getId());
@@ -24,7 +24,7 @@ public class OrderMapper {
         orderResponse.setOrderStatus(order.getOrderStatus());
         orderResponse.setItems(order.getOrderItems()
                 .stream()
-                .map(orderItemMapper::toDTO)
+                .map(OrderItemMapper::toDTO)
                 .toList());
         BigDecimal total = orderResponse.getItems()
                 .stream()

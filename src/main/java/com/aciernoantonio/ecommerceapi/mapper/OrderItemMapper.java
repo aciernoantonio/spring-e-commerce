@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 
 @Component
 public class OrderItemMapper {
-    public OrderItemResponse toDTO(OrderItem orderItem) {
+    public static OrderItemResponse toDTO(OrderItem orderItem) {
         if(orderItem == null) return null;
         OrderItemResponse orderItemResponse = new OrderItemResponse();
         orderItemResponse.setProductId(orderItem.getProduct().getId());
