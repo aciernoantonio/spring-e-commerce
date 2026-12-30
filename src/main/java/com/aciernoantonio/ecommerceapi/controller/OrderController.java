@@ -7,6 +7,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
@@ -30,6 +31,11 @@ public class OrderController {
     public ResponseEntity<List<OrderResponse>> getAllOrdersByUser(@AuthenticationPrincipal UserDetails userDetails) {
         List<OrderResponse> orders = orderService.getAllOrdersByUser(userDetails.getUsername());
         return new ResponseEntity<>(orders, HttpStatus.OK);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<OrderResponse> getOrderById(@PathVariable Long id,  @AuthenticationPrincipal UserDetails userDetails) {
+        return new ResponseEntity<>(orderService.getOrderById(id, userDetails.getUsername()), HttpStatus.OK);
     }
 
     @PostMapping

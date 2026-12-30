@@ -9,6 +9,7 @@ import com.aciernoantonio.ecommerceapi.entity.Product;
 import com.aciernoantonio.ecommerceapi.entity.User;
 import com.aciernoantonio.ecommerceapi.enums.OrderStatus;
 import com.aciernoantonio.ecommerceapi.exception.InsufficientStockException;
+import com.aciernoantonio.ecommerceapi.exception.OrderNotFoundException;
 import com.aciernoantonio.ecommerceapi.exception.ProductNotFoundException;
 import com.aciernoantonio.ecommerceapi.mapper.OrderMapper;
 import com.aciernoantonio.ecommerceapi.repository.OrderRepository;
@@ -84,5 +85,11 @@ public class OrderService {
                 .stream()
                 .map(OrderMapper::toDTO)
                 .toList();
+    }
+
+    public OrderResponse getOrderById(Long id, String email) {
+        User user = userRepository.findByEmail(email).orElseThrow(() -> new UsernameNotFoundException(email));
+        Order order = orderRepository.findByIdAndUserId(id, user.getId()).orElseThrow(() -> new OrderNotFoundException("Order not found"));
+        return OrderMapper.toDTO(order);
     }
 }
